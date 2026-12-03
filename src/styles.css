@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@import "./components/collection/card-effects.css";
+
+@theme {
+  --color-brand: #5c14d9;
+  --color-accent: #ed3f0e;
+  --color-paper: #f5f3f8;
+  --color-ink: #241b35;
+  --color-muted: #746c80;
+  --color-line: #eae5f0;
+  --color-danger: #b22b25;
+  --font-sans: "Segoe UI", "Arial", sans-serif;
+}
+
+@layer base {
+  body { margin: 0; min-width: 320px; }
+  button, a, input { -webkit-tap-highlight-color: transparent; }
+  button:not(:disabled), a { cursor: pointer; }
+  :focus-visible { outline: 3px solid #ed3f0e; outline-offset: 4px; }
+  ::selection { background: #e7d9fc; color: #241b35; }
+}
+
+@layer components {
+  .input { @apply w-full rounded-xl border border-line bg-white px-3.5 py-3 text-sm text-ink placeholder:text-muted/75 outline-none transition focus:border-brand focus:ring-3 focus:ring-brand/10 aria-invalid:border-danger; }
+  .button-primary { @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#4a0eb3] active:scale-[0.99] disabled:cursor-wait disabled:opacity-60; }
+  .button-secondary { @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl border border-line bg-white px-5 py-3 text-sm font-semibold text-ink transition hover:border-brand/30 hover:bg-brand/3 disabled:cursor-wait disabled:opacity-60; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+.moscow-map-size { height: clamp(480px, 72svh, 900px); }
+
+.map-zoom-controls {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #eae5f0;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 4px 16px #241b3514;
+}
+.map-zoom-controls button { width: 44px; height: 44px; color: #5c14d9; font-size: 24px; }
+.map-zoom-controls button + button { border-top: 1px solid #eae5f0; }
+.map-zoom-controls button:hover { background: #f5f3f8; }
+.venue-map-marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 3px solid white;
+  border-radius: 16px 16px 16px 4px;
+  background: #5c14d9;
+  color: white;
+  font: 800 12px "Segoe UI", sans-serif;
+  box-shadow: 0 4px 16px #241b3545;
+  transform: translate(-50%, -100%);
+}
+.venue-map-marker[data-kind="city"] { background: #ed3f0e; }
+.venue-map-marker[data-kind="kremlin"] { background: #167b79; }
+.venue-map-marker:hover, .venue-map-marker:focus-visible { box-shadow: 0 0 0 5px #5c14d920, 0 4px 16px #241b3545; }
+.venue-map-label {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 200px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: white;
+  color: #241b35;
+  font-size: 10px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px #241b3520;
+}
+@media (max-width: 639px) {
+  .moscow-map-size { height: clamp(440px, 70svh, 680px); }
+}

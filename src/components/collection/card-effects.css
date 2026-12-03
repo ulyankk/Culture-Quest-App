@@ -1,0 +1,44 @@
+.card-motion {
+  --mx: 50%;
+  --my: 50%;
+  perspective: 1000px;
+  min-width: 0;
+}
+.card-motion-surface {
+  height: 100%;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 350ms ease-out;
+}
+.card-motion[data-active="true"] .card-motion-surface {
+  transition-duration: 90ms;
+  will-change: transform;
+}
+.card-foil, .card-foil-glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.card-foil { opacity: .3; transition: opacity 250ms; }
+.card-foil-epic {
+  background: repeating-linear-gradient(115deg, #fff3 0px, #28394e22 1px, transparent 2px, transparent 4px),
+    linear-gradient(125deg, #172b4433 15%, #c5d3e6aa 33%, #fff 42%, #657b9c99 50%, #edf3ff 59%, transparent 75%);
+  background-size: 100% 100%, 220% 220%;
+  background-position: center, var(--mx) var(--my);
+  mix-blend-mode: soft-light;
+}
+.card-foil-legendary {
+  background: repeating-linear-gradient(125deg, #ff8ad4 0%, #b899ff 14%, #76dfff 28%, #94ffd0 42%, #fff29a 56%, #ffb38c 70%, #ff8ad4 84%);
+  background-size: 250% 250%;
+  background-position: var(--mx) var(--my);
+  mix-blend-mode: color-dodge;
+}
+.card-foil-glint {
+  background: radial-gradient(ellipse at var(--mx) var(--my), #fff9 0%, #fff2 25%, transparent 60%);
+  mix-blend-mode: screen;
+}
+.card-motion[data-active="true"] .card-foil-epic { opacity: .65; }
+.card-motion[data-active="true"] .card-foil-legendary { opacity: .5; }
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .card-motion-surface { transform: none; will-change: auto; }
+  .card-foil { background-position: center; transition: none; }
+}
